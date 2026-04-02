@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegant White Wedding Invitation</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: #ffffff;
+  color: #444;
+}
+
+/* Envelope Opening */
+#envelope {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #f8f8f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.envelope-box {
+  width: 300px;
+  height: 200px;
+  background: white;
+  border: 2px solid #ddd;
+  position: relative;
+  cursor: pointer;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100px;
+  background: #eee;
+  transform-origin: top;
+  transition: transform 1s;
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* Main Content */
+.container {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+.editable {
+  border-bottom: 1px dashed #ccc;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.grid img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Upload */
+.upload input {
+  margin: 10px;
+}
+
+/* RSVP */
+input, select {
+  padding: 10px;
+  margin: 5px;
+  width: 80%;
+}
+
+button {
+  padding: 10px 20px;
+  background: #dcdcdc;
+  border: none;
+  cursor: pointer;
+}
+
+.registry a {
+  display: block;
+  color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-love.mp3"></audio>
+
+<!-- ENVELOPE -->
+<div id="envelope" onclick="openEnvelope()">
+  <div class="envelope-box" id="envBox">
+    <div class="flap"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container" id="main">
+
+<h1 contenteditable="true" class="editable">John & Jane</h1>
+<p contenteditable="true" class="editable">June 20, 2026 • 4:00 PM</p>
+<p contenteditable="true" class="editable">Traditional White Wedding Ceremony</p>
+
+<!-- PHOTO UPLOAD -->
+<div class="upload">
+  <p>Upload your photos:</p>
+  <input type="file" accept="image/*" onchange="loadImage(event,0)">
+  <input type="file" accept="image/*" onchange="loadImage(event,1)">
+  <input type="file" accept="image/*" onchange="loadImage(event,2)">
+  <input type="file" accept="image/*" onchange="loadImage(event,3)">
+</div>
+
+<!-- GRID -->
+<div class="grid">
+  <img id="img0" src="https://via.placeholder.com/300">
+  <img id="img1" src="https://via.placeholder.com/300">
+  <img id="img2" src="https://via.placeholder.com/300">
+  <img id="img3" src="https://via.placeholder.com/300">
+</div>
+
+<!-- RSVP -->
+<h2>RSVP</h2>
+<form id="rsvpForm">
+  <input type="text" id="name" placeholder="Your Name" required><br>
+  <select id="attend" required>
+    <option value="">Will you attend?</option>
+    <option>Yes</option>
+    <option>No</option>
+  </select><br>
+  <button type="submit">Submit</button>
+</form>
+
+<!-- REGISTRY -->
+<div class="registry">
+  <h2>Gift Registry</h2>
+  <a href="#">Bank Transfer</a>
+  <a href="#">Cash Gift</a>
+</div>
+
+</div>
+
+<script>
+function openEnvelope() {
+  document.getElementById('envBox').classList.add('open');
+  setTimeout(() => {
+    document.getElementById('envelope').style.display = 'none';
+    document.getElementById('main').style.display = 'block';
+    document.getElementById('music').play();
+  }, 1000);
+}
+
+function loadImage(event, index) {
+  const img = document.getElementById('img' + index);
+  img.src = URL.createObjectURL(event.target.files[0]);
+}
+
+// GOOGLE SHEETS RSVP (replace URL with your script)
+document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById('name').value,
+    attend: document.getElementById('attend').value
+  };
+
+  fetch('YOUR_GOOGLE_SCRIPT_URL', {
+    method: 'POST',
+    body: JSON.stringify(data)
+  })
+  .then(() => alert('RSVP Sent!'))
+  .catch(() => alert('Error sending RSVP'));
+});
+</script>
+
+</body>
+</html>
